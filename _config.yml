@@ -1,5 +1,6 @@
 exclude:
-  - studio
+  - studio/*.py
+  - studio/ui
   - tests
   - requirements.txt
   - STUDIO.md

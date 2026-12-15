@@ -31,7 +31,7 @@ addIcons(document);
 addIcons(el("card-template").content);
 
 let state, draft, selected, changed = false, epoch = 0, saving, timer, blocked = false, busy = false;
-let editBase, copyRevision, legacyRevision, leaving = false;
+let editBase, copyRevision, legacyRevision, uploading = false, leaving = false;
 const pages = new Map([...el("page-nav").querySelectorAll("[data-section]")].map(link => [link.dataset.section, link.textContent]));
 const galleries = new Set(["paintings", "drawings", "sculptures", "multimedia", "projects"]);
 const galleryWorks = (page = section, snapshot = draft) => page === "paintings" ? snapshot.works : snapshot.galleries?.[page] || [];
@@ -82,11 +82,11 @@ function post(route, body, {base = editBase, csrf = state?.csrf, asFile = false}
   }, asFile);
 }
 function showError(error) {
-  if (error.status === 409 && error.operation !== "publication") {
+  if (error.status === 410 || (error.status === 409 && error.operation !== "publication")) {
     blocked = true;
     el("gallery-view").inert = el("history-view").inert = true;
-    status("Editor out of date", "error");
-    notice(error.message, "Reopen published site", () => location.reload(), true);
+    status(error.status === 410 ? "Editing session ended" : "Editor out of date", "error");
+    notice(error.message, "Reopen Studio", () => location.reload(), true);
   } else if (error.status === 401 || error.status === 403) {
     blocked = true;
     el("gallery-view").inert = el("history-view").inert = true;
@@ -167,7 +167,7 @@ async function sync() {
   return saving;
 }
 function needsCopy() {
-  return changed || (state?.dirty && state.revision !== copyRevision);
+  return uploading || changed || (state?.dirty && state.revision !== copyRevision);
 }
 window.addEventListener("beforeunload", event => {
   if (!leaving && needsCopy()) { event.preventDefault(); event.returnValue = ""; }
@@ -485,15 +485,20 @@ async function uploadFile(file, {section: page, extra = false, replace = null}) 
   const query = new URLSearchParams({revision: state.revision, section: page});
   if (replace) query.set("replace", replace);
   if (extra) query.set("extra", "1");
-  const next = await request(editBase + "/api/upload?" + query, {
-    method: "POST", headers: {"X-Studio-CSRF": state.csrf, "Content-Type": "application/octet-stream"}, body: file
-  });
-  if (section === page && galleries.has(page) && !extra) {
-    const oldIndex = replace ? galleryWorks().findIndex(work => work.id === replace) : -1;
-    selected = galleryWorks(page, next.draft).at(oldIndex)?.id;
+  uploading = true;
+  try {
+    const next = await request(editBase + "/api/upload?" + query, {
+      method: "POST", headers: {"X-Studio-CSRF": state.csrf, "Content-Type": "application/octet-stream"}, body: file
+    });
+    if (section === page && galleries.has(page) && !extra) {
+      const oldIndex = replace ? galleryWorks().findIndex(work => work.id === replace) : -1;
+      selected = galleryWorks(page, next.draft).at(oldIndex)?.id;
+    }
+    adopt(next);
+    return next;
+  } finally {
+    uploading = false;
   }
-  adopt(next);
-  return next;
 }
 function uploadSectionPhoto(file, {section: page = section, extra = false, replace = null} = {}) {
   return run(async () => {

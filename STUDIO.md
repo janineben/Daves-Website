@@ -24,7 +24,7 @@ Open [the local Studio](http://127.0.0.1:8765/studio/) and select **Open local S
 
 ## Host it for Dave
 
-Run one Studio instance behind HTTPS. GitHub publishing mode can use temporary disk space. The service rebuilds published versions from the repository at startup. A free host that clears its disk on restart or idle sleep can lose an open editing session. Dave can sign in again and reopen a downloaded copy. The public portfolio continues to run on GitHub Pages. To give Dave a `davejaros.com/studio` entry point, configure that path to forward to the hosted editor once its address is known. Configure OAuth for the final HTTPS origin.
+Run one Studio instance behind HTTPS. GitHub publishing mode can use temporary disk space. The service rebuilds published versions from the repository at startup. A free host that clears its disk on restart or idle sleep can lose an open editing session. Dave can sign in again and reopen a downloaded copy. The public portfolio continues to run on GitHub Pages. The entry at `davejaros.com/studio/` forwards to the editor on Render. The Google OAuth redirect URI for this deployment is `https://dave-jaros-studio.onrender.com/studio/callback`.
 
 | Setting | Value |
 | --- | --- |
