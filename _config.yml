@@ -1,0 +1,5 @@
+exclude:
+  - studio
+  - tests
+  - requirements.txt
+  - STUDIO.md

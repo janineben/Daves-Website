@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Portfolio Studio · Dave Jaros</title>
+  <link rel="stylesheet" href="/studio/ui/studio.css">
+  <link rel="stylesheet" href="/studio/ui/sections.css">
+  <script src="/studio/ui/sections.js" defer></script>
+  <script src="/studio/ui/studio.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to editor</a>
+  <header class="app-bar">
+    <div class="app-brand"><span class="brand-name">Dave Jaros</span><span class="brand-studio">Portfolio studio</span></div>
+    <nav class="app-nav" aria-label="Studio sections">
+      <details id="file-menu" class="file-menu">
+        <summary>File</summary>
+        <div class="file-choices">
+          <button id="save-copy" type="button" disabled>Save for now…</button>
+          <button id="open-copy" type="button" disabled>Open saved copy…</button>
+          <button id="legacy-copy" type="button" hidden>Download earlier draft</button>
+          <small>Keep a copy on your device to open here later.</small>
+        </div>
+      </details>
+      <button id="history-tab">Version history</button>
+    </nav>
+    <input type="file" id="copy-file" accept=".zip,application/zip" hidden>
+    <div class="account"><span class="account-mode" id="account-mode">Private Studio</span><button id="logout" class="sign-out">Sign out <i data-icon="logout"></i></button></div>
+  </header>
+
+  <main class="workspace" id="workspace" tabindex="-1">
+    <div id="message" class="message" role="status" hidden><span></span><button type="button" hidden></button></div>
+    <section id="gallery-view" aria-labelledby="gallery-title">
+      <nav class="page-nav" aria-label="Portfolio pages" id="page-nav">
+        <a href="#index" data-section="index">Home</a>
+        <a href="#bio" data-section="bio">Bio</a>
+        <a href="#paintings" data-section="paintings">Paintings</a>
+        <a href="#drawings" data-section="drawings">Drawings</a>
+        <a href="#sculptures" data-section="sculptures">Sculptures</a>
+        <a href="#multimedia" data-section="multimedia">Multimedia</a>
+        <a href="#projects" data-section="projects">Projects</a>
+        <a href="#cv" data-section="cv">CV</a>
+        <a href="#contact" data-section="contact">Contact</a>
+      </nav>
+      <div class="page-heading">
+        <div class="collection-name"><h1 id="gallery-title">Home</h1><span id="work-count" class="count" hidden></span></div>
+        <div class="heading-actions"><span id="save-status" class="save-status" aria-live="polite">Loading…</span><button class="button outline" id="preview">Preview</button><button class="button primary" id="publish" disabled>Publish</button></div>
+      </div>
+      <div id="section-editor"></div>
+      <div class="editing-layout" id="gallery-layout" hidden>
+        <section class="gallery-area" aria-labelledby="order-title">
+          <div class="collection-toolbar">
+            <div><h2 id="order-title">Gallery order</h2><p class="desktop-help">Select a photo to edit it. Drag to change the order.</p><p class="phone-help">Tap a photo to edit or move it.</p></div>
+            <div class="collection-actions"><button id="jump-extras" aria-expanded="false" aria-controls="gallery-additions" class="button disclosure-button">Page additions</button><button id="upload" class="button photo-button" title="Add JPEG, PNG, or WebP photos up to 32 MiB each"><i data-icon="plus"></i>Add photos</button></div>
+            <input type="file" id="upload-files" accept="image/jpeg,image/png,image/webp" multiple hidden>
+          </div>
+          <div id="gallery-additions" hidden></div>
+          <div id="works" class="works" aria-label="Artworks in gallery order"></div>
+          <p id="empty" class="empty" hidden>Add a photo to start this gallery.</p>
+        </section>
+        <aside id="details" class="details" aria-labelledby="detail-title">
+          <header class="detail-header"><h2 id="detail-title">Artwork details</h2><button id="close-details" class="button done-button">Done</button></header>
+          <div id="detail-body">
+            <img id="mobile-artwork" alt="">
+            <div class="position-row"><span id="selection-position"></span><div class="move-controls"><button id="move-earlier" aria-label="Move artwork earlier">Earlier</button><button id="move-later" aria-label="Move artwork later">Later</button></div></div>
+            <div class="fields">
+              <label>Title<input id="work-title" maxlength="250"></label>
+              <label>Year<input id="work-year" maxlength="60"></label>
+              <label>Caption<textarea id="work-caption" rows="2" maxlength="3000" placeholder="Add a caption"></textarea></label>
+              <label>Image description<textarea id="work-alt" rows="2" maxlength="1000" aria-describedby="alt-help"></textarea></label>
+              <span id="alt-help" class="field-help">Read aloud by screen readers.</span>
+            </div>
+            <div class="detail-foot">
+              <button id="replace-work" class="button photo-button">Replace photo</button><input type="file" id="replace-file" accept="image/jpeg,image/png,image/webp" hidden>
+              <details id="artwork-options"><summary>More options</summary>
+                <button id="move-first" class="text-action">Move to first</button>
+                <button id="home-choice" class="text-action"><span>Use on homepage</span></button>
+                <button id="remove-work" class="text-action subtle">Remove from gallery</button>
+              </details>
+            </div>
+          </div>
+          <p id="no-selection" class="empty" hidden>Select a photo to edit its details.</p>
+        </aside>
+      </div>
+      <div id="section-extras" tabindex="-1"></div>
+    </section>
+
+    <section id="history-view" aria-labelledby="history-title" hidden>
+      <div class="page-heading"><h1 id="history-title">Version history</h1><button class="button outline" id="back-gallery"><i data-icon="left"></i>Back to editor</button></div>
+      <p class="history-intro">Open a published version to preview it or bring it back into the editor.</p>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+
+  <dialog id="viewer" class="viewer" aria-labelledby="preview-title">
+    <div class="viewer-head"><h2 id="preview-title">Preview</h2><button id="close-viewer" aria-label="Close preview" class="icon-button"><i data-icon="close"></i></button></div>
+    <div class="viewer-tools">
+      <label class="preview-page-label">Page <select id="preview-page"></select></label>
+      <div class="segmented" role="group" aria-label="Preview device">
+        <button data-size="laptop" aria-pressed="true"><i data-icon="desktop"></i>Laptop</button>
+        <button data-size="phone" aria-pressed="false"><i data-icon="phone"></i>Phone</button>
+      </div>
+    </div>
+    <div id="preview-stage" class="preview-stage"><iframe title="Portfolio page preview" id="preview-frame" src="about:blank"></iframe></div>
+  </dialog>
+  <dialog id="confirm" class="confirm" aria-labelledby="confirm-title">
+    <div class="confirm-heading"><p class="eyebrow" id="confirm-kicker"></p><button class="icon-button" id="cancel-x" aria-label="Close"><i data-icon="close"></i></button></div>
+    <h2 id="confirm-title"></h2><p id="confirm-description"></p><div id="confirm-info"></div>
+    <div class="confirm-actions"><button class="button outline" id="cancel-confirm">Cancel</button><button class="button primary" id="accept-confirm"></button></div>
+  </dialog>
+
+  <template id="card-template">
+    <button type="button" class="work" draggable="true" aria-pressed="false">
+      <span class="work-image"><img draggable="false" alt="" loading="lazy"></span>
+      <span class="work-meta"><span class="work-index"></span><span class="work-label"><span class="work-name"></span><span class="work-year"></span><span class="work-caption"></span></span><i data-icon="grip"></i></span>
+    </button>
+  </template>
+</body>
+</html>

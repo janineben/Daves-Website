@@ -375,3 +375,88 @@ footer {
     padding: 28px 28px;
   }
 }
+
+/* Studio page additions */
+.gallery-caption .artwork-caption {
+  margin-top: 5px;
+  max-width: 60ch;
+  color: #777;
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.gallery-caption,
+.home-caption,
+.portfolio-block,
+.contact-content,
+.cv-section-title,
+.cv-year {
+  overflow-wrap: anywhere;
+}
+
+.cv-year {
+  max-width: 35%;
+}
+
+.hero figure {
+  width: 90%;
+  max-width: 520px;
+}
+
+.hero figure img {
+  width: 100%;
+}
+
+.home-caption,
+.portfolio-block figcaption {
+  margin-top: 10px;
+  color: #777;
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.portfolio-block {
+  width: min(100%, 720px);
+  margin: 40px auto;
+  color: #555;
+}
+
+.page:not(.gallery-page):not(.cv-page):not(.contact-page):not(.bio-page) .portfolio-block {
+  width: min(90%, 720px);
+}
+
+.portfolio-block img {
+  display: block;
+  max-width: 100%;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+}
+
+.portfolio-block p,
+.portfolio-block h2,
+.bio-content p,
+.cv-desc {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.portfolio-block p {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.portfolio-block h2 {
+  font-size: clamp(25px, 3vw, 38px);
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.portfolio-block a {
+  color: #555;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+/* End Studio page additions */
