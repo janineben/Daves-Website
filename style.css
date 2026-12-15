@@ -163,7 +163,6 @@ main {
 
 .page:has(> main > .hero) > nav {
   position: sticky;
-  padding-bottom: 12px;
 }
 
 main:has(> .hero) {
@@ -173,7 +172,6 @@ main:has(> .hero) {
 .hero {
   display: flex;
   justify-content: center;
-  padding-top: 8px;
   padding-bottom: 120px;
 }
 
